@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Select **Start game** and steer with the arrow keys or WASD. Each red food item adds one point and grows the snake. Hitting the snake's body ends the game. Select **Restart** to play again.
+Open the local URL printed by Vite. Select **Start game** and steer with the arrow keys or WASD. Each red food item adds one point and grows the snake. Hitting a wall or the snake's body ends the game. Select **Restart** to play again.
 
 ## Demo starting point
 

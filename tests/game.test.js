@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createGame, DIRECTIONS, step } from '../src/game.js'
+import { BOARD_SIZE, createGame, DIRECTIONS, step } from '../src/game.js'
 
 const firstCell = () => 0
 
@@ -33,6 +33,21 @@ describe('Snake', () => {
     }
     const lost = step(game, DIRECTIONS.down)
     expect(lost.status).toBe('lost')
+    expect(step(lost)).toBe(lost)
+  })
+
+  const last = BOARD_SIZE - 1
+  it.each([
+    ['top', DIRECTIONS.up, [{ x: 5, y: 0 }, { x: 5, y: 1 }, { x: 5, y: 2 }]],
+    ['right', DIRECTIONS.right, [{ x: last, y: 5 }, { x: last - 1, y: 5 }, { x: last - 2, y: 5 }]],
+    ['bottom', DIRECTIONS.down, [{ x: 5, y: last }, { x: 5, y: last - 1 }, { x: 5, y: last - 2 }]],
+    ['left', DIRECTIONS.left, [{ x: 0, y: 5 }, { x: 1, y: 5 }, { x: 2, y: 5 }]],
+  ])('ends the game when the snake hits the %s wall', (_wall, direction, snake) => {
+    const game = { ...createGame(firstCell), snake, direction, food: { x: 10, y: 10 } }
+    const lost = step(game, direction)
+    expect(lost.status).toBe('lost')
+    expect(lost.snake).toEqual(snake)
+    expect(lost.score).toBe(0)
     expect(step(lost)).toBe(lost)
   })
 
