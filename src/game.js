@@ -11,6 +11,10 @@ function sameCell(a, b) {
   return a.x === b.x && a.y === b.y
 }
 
+function outOfBounds({ x, y }) {
+  return x < 0 || x >= BOARD_SIZE || y < 0 || y >= BOARD_SIZE
+}
+
 function spawnFood(snake, random) {
   const free = []
   for (let y = 0; y < BOARD_SIZE; y++) {
@@ -34,9 +38,10 @@ export function step(game, requestedDirection = game.direction, random = Math.ra
     requestedDirection.y === -game.direction.y
   const direction = reversing ? game.direction : requestedDirection
   const head = {
-    x: (game.snake[0].x + direction.x + BOARD_SIZE) % BOARD_SIZE,
-    y: (game.snake[0].y + direction.y + BOARD_SIZE) % BOARD_SIZE,
+    x: game.snake[0].x + direction.x,
+    y: game.snake[0].y + direction.y,
   }
+  if (outOfBounds(head)) return { ...game, status: 'lost' }
 
   const eating = game.food !== null && sameCell(head, game.food)
   const body = eating ? game.snake : game.snake.slice(0, -1)
