@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createGame, DIRECTIONS, step } from '../src/game.js'
+import { BOARD_SIZE, createGame, DIRECTIONS, step } from '../src/game.js'
 
 const firstCell = () => 0
 
@@ -34,6 +34,33 @@ describe('Snake', () => {
     const lost = step(game, DIRECTIONS.down)
     expect(lost.status).toBe('lost')
     expect(step(lost)).toBe(lost)
+  })
+
+  describe.each([
+    { wall: 'top', direction: DIRECTIONS.up, head: { x: 5, y: 0 }, neck: { x: 5, y: 1 } },
+    { wall: 'right', direction: DIRECTIONS.right, head: { x: BOARD_SIZE - 1, y: 5 }, neck: { x: BOARD_SIZE - 2, y: 5 } },
+    { wall: 'bottom', direction: DIRECTIONS.down, head: { x: 5, y: BOARD_SIZE - 1 }, neck: { x: 5, y: BOARD_SIZE - 2 } },
+    { wall: 'left', direction: DIRECTIONS.left, head: { x: 0, y: 5 }, neck: { x: 1, y: 5 } },
+  ])('$wall wall', ({ direction, head, neck }) => {
+    const game = { ...createGame(firstCell), snake: [head, neck], direction }
+
+    it('ends the game instead of wrapping to the opposite side', () => {
+      const lost = step(game, direction)
+      expect(lost.status).toBe('lost')
+      expect(lost.snake).toEqual(game.snake)
+      expect(lost.score).toBe(game.score)
+      expect(step(lost)).toBe(lost)
+    })
+
+    it('ends the game even when food sits on the opposite edge', () => {
+      const wrapped = {
+        x: (head.x + direction.x + BOARD_SIZE) % BOARD_SIZE,
+        y: (head.y + direction.y + BOARD_SIZE) % BOARD_SIZE,
+      }
+      const lost = step({ ...game, food: wrapped }, direction, firstCell)
+      expect(lost.status).toBe('lost')
+      expect(lost.score).toBe(0)
+    })
   })
 
   it('can move into the cell vacated by the tail', () => {

@@ -34,8 +34,11 @@ export function step(game, requestedDirection = game.direction, random = Math.ra
     requestedDirection.y === -game.direction.y
   const direction = reversing ? game.direction : requestedDirection
   const head = {
-    x: (game.snake[0].x + direction.x + BOARD_SIZE) % BOARD_SIZE,
-    y: (game.snake[0].y + direction.y + BOARD_SIZE) % BOARD_SIZE,
+    x: game.snake[0].x + direction.x,
+    y: game.snake[0].y + direction.y,
+  }
+  if (head.x < 0 || head.x >= BOARD_SIZE || head.y < 0 || head.y >= BOARD_SIZE) {
+    return { ...game, status: 'lost' }
   }
 
   const eating = game.food !== null && sameCell(head, game.food)
