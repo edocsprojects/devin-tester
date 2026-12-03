@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#161817">
+    <title>Snake Arcade</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main class="arcade">
+      <header class="game-header">
+        <h1>Snake <span>Arcade</span></h1>
+        <div class="score"><span>Score</span><output id="score">00</output></div>
+      </header>
+      <div class="cabinet">
+        <canvas id="board" width="600" height="600" role="img" aria-label="Snake game board"></canvas>
+        <section id="overlay" class="overlay" aria-label="Game controls">
+          <p id="result" class="result" role="status">Ready to play?</p>
+          <button id="play" type="button">Start game</button>
+        </section>
+      </div>
+      <footer class="controls">
+        <span class="keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+        <span>or</span>
+        <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+        <span>to steer</span>
+      </footer>
+    </main>
+  </body>
+</html>
+

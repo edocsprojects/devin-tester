@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  },
+  "name": "snake-arcade",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "build": "vite build"
+  }
+}

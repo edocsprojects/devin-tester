@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+  font-family: Consolas, "Liberation Mono", monospace;
+  color: #eef2ee;
+  background: #161817;
+  --green: #adff53;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 250px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+}
+
+.arcade { width: min(100%, 560px, max(340px, calc(100svh - 164px))); }
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 5.6vw, 2.35rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+}
+
+h1 span { color: var(--green); }
+
+.score {
+  display: grid;
+  gap: 2px;
+  padding: 6px 12px;
+  border: 1px solid #383f38;
+  border-radius: 5px;
+  text-align: right;
+}
+
+.score span {
+  color: #b4beb4;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.score output { color: var(--green); font-size: 1.125rem; font-weight: bold; }
+
+.cabinet {
+  position: relative;
+  padding: 7px;
+  border: 1px solid #383f38;
+  border-radius: 9px;
+  background: #212521;
+  box-shadow: 0 8px 24px #0004;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 7px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  border-radius: 3px;
+  background: #111511bd;
+}
+
+.overlay[hidden] { display: none; }
+
+.result {
+  margin: 0;
+  font-size: clamp(1.15rem, 4vw, 1.65rem);
+  font-weight: bold;
+  letter-spacing: -0.035em;
+}
+
+button {
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  background: var(--green);
+  color: #111511;
+  padding: 11px 20px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #c8ff8a; }
+button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+.controls, .keys {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.controls {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+  color: #b4beb4;
+  font-size: 0.75rem;
+}
+
+kbd {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 25px;
+  border: 1px solid #3f483f;
+  border-radius: 4px;
+  background: #212521;
+  color: #eef2ee;
+  font: inherit;
+}
